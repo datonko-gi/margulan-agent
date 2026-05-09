@@ -14,11 +14,15 @@ Pick the path you'll use below and install what it needs.
 
 | Path | What you need | Where to get it |
 |------|---------------|-----------------|
-| **Path 0**: Claude.ai (browser, no terminal) | A Claude.ai account with Projects feature (Pro or Team plan) | [claude.ai](https://claude.ai) |
+| **Path 0**: Claude.ai Projects (browser, no terminal) | Claude.ai account with Projects feature (Pro or Team plan) | [claude.ai](https://claude.ai) |
+| **Path 0b**: Claude.ai Free (paste-in-chat fallback) | Any Claude.ai account, even Free | [claude.ai](https://claude.ai) |
 | **Path 1**: Claude Code (CLI) | Claude Code installed + Git | [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) and [Git](https://git-scm.com/downloads) |
-| **Path 2**: Claude API | Python 3.10+ with `pip install anthropic` and an Anthropic API key | [Anthropic Console](https://console.anthropic.com) |
+| **Path 2**: Claude API via Python | Python 3.10+ with `pip install anthropic` and an Anthropic API key | [Anthropic Console](https://console.anthropic.com) |
+| **Path 3**: Anthropic Workbench (browser, no code) | Anthropic API key only (no Python, no install) | [console.anthropic.com/workbench](https://console.anthropic.com/workbench) |
 
-If unsure: if you read this in a browser and never used a terminal, pick **Path 0**.
+If unsure: if you read this in a browser and never used a terminal, pick **Path 0**. If you don't have a paid plan, pick **Path 0b**.
+
+> ⚠️ **Tested only on Claude models** (Sonnet 4.5, Opus 4). The persona, tone, and memory layout were tuned for Claude. The agent files can technically be pasted into other LLMs (ChatGPT, Gemini, Mistral) as a system prompt, but the voice will differ and quality is not guaranteed. We do not recommend running this agent on non-Claude models for serious use.
 
 ---
 
@@ -34,6 +38,35 @@ This works for anyone with Claude.ai Pro or Team. No code, no install.
 4. Open a new chat inside the `Margulan` project. Write your first message in any language. The agent will detect and reply in that language.
 
 That is the whole install. No commands, no terminal.
+
+> **Note on Project Knowledge size**: Claude.ai Projects has a knowledge size limit (varies by plan). If you hit the limit, upload only the language layer you need: `*_en.md` for English, `*_kk.md` for Kazakh, files without suffix for Russian. The persona file `agent/margulan.md` is mandatory in all cases.
+
+---
+
+## Path 0b: Claude.ai Free (paste-in-chat, no Projects, no Pro plan)
+
+If you only have a Free Claude.ai account (no Projects feature), you can still talk to the agent. Quality is slightly lower because the full memory does not fit in one message, but the voice and methodology come through.
+
+1. Download the repo as a ZIP: [github.com/datonko-gi/margulan-agent](https://github.com/datonko-gi/margulan-agent), green **Code** button, **Download ZIP**. Unzip it.
+2. Pick your language layer:
+   - Russian: files without suffix (`agent/margulan.md`, `memory/methodologies.md`, `memory/voice_signature.md`)
+   - English: `agent/margulan.md` + `memory/methodologies_en.md` + `memory/voice_signature_en.md`
+   - Kazakh: `agent/margulan.md` + `memory/methodologies_kk.md` + `memory/voice_signature_kk.md`
+3. Open a fresh chat at [claude.ai](https://claude.ai). In your first message, paste the contents of the 3 files in the order listed, then add your question at the end. Example:
+
+```
+[paste agent/margulan.md here]
+
+[paste memory/methodologies_en.md here]
+
+[paste memory/voice_signature_en.md here]
+
+Now answer in Margulan's voice: I'm tired, 3 months building, no traction. What do I do?
+```
+
+4. The chat will continue in the agent's voice for the rest of that session. New session means re-paste.
+
+For richer answers, swap or add other memory files (e.g. `signature_stories_en.md`, `business_principles_en.md`) up to the message size limit.
 
 ---
 
@@ -145,6 +178,23 @@ Use **prompt caching** on the memory block to keep costs near-zero across turns.
 
 ---
 
+## Path 3: Anthropic Workbench (browser, no code, API key only)
+
+If you have an Anthropic API key but do not want to install Python or Claude Code, the Workbench gives you a browser UI directly to the API.
+
+1. Get an API key at [console.anthropic.com](https://console.anthropic.com) (you pay per token used, typically $0.01 to $0.30 per conversation).
+2. Open [console.anthropic.com/workbench](https://console.anthropic.com/workbench).
+3. In the **System prompt** field, paste:
+   - The full content of `agent/margulan.md` (the persona)
+   - Followed by the contents of relevant `memory/*.md` files for your language (e.g. `methodologies_en.md`, `voice_signature_en.md`, `signature_stories_en.md`)
+4. Pick model: **Claude Sonnet 4.5** (recommended balance) or **Claude Opus 4** (deepest reasoning, higher cost).
+5. Set **Max tokens** to 2048 or higher.
+6. In the **User** field, write your question. Click **Run**.
+
+The Workbench is the lowest-friction path for non-developers who already have an API key. No install, no subscription beyond pay-as-you-go API usage.
+
+---
+
 ## Test prompts (try in any language)
 
 | Language | First message |
@@ -170,6 +220,7 @@ If the agent answers in Margulan's voice (calm, parables, Japanese / Arabic term
 - **Need to force a specific language**: prefix your message with the language name, e.g. "In Kazakh: ..." or "По-русски: ..."
 - **`git: command not found`**: install Git from [git-scm.com/downloads](https://git-scm.com/downloads), restart your terminal.
 - **`claude: command not found`**: install Claude Code from [docs.claude.com/en/docs/claude-code/setup](https://docs.claude.com/en/docs/claude-code/setup).
+- **Used the persona on ChatGPT / Gemini / Mistral and the voice is off**: this agent is tested only on Anthropic Claude models (Sonnet 4.5 and Opus 4). Other LLMs may technically accept the system prompt but will produce a different voice. Switch to a Claude-based path (Paths 0, 0b, 1, 2, or 3) for the intended quality.
 
 ---
 
