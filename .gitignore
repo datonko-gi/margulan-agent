@@ -9,3 +9,8 @@ __pycache__/
 node_modules/
 .idea/
 .vscode/
+
+# local social assets, not part of the agent repo
+banners/
+*.jpg
+banner*.png

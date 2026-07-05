@@ -250,7 +250,7 @@ Remove-Item $env:USERPROFILE\.claude\agent-memory\margulan -Recurse
   - `_en.md` = English.
   - `_kk.md` = Kazakh.
   - The agent reads from the right layer based on detected language.
-- `transcripts/`: evidence corpus, 200+ public talks 2017 to 2026.
+- `transcripts/`: evidence corpus, 200+ public talks 2017-2026.
 - `examples/`: typical prompts to try.
 - `LICENSE`, `DISCLAIMER.md`, `README.md`: legal and context.
 
